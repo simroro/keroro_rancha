@@ -403,6 +403,18 @@ function makeShot(verdict, end) {
         do { g.font = "900 " + s + "px " + FONT; s -= 2; } while (g.measureText(v).width > 840 && s > 20);
         g.fillStyle = color || "#111"; g.fillText(v, 540, y);
       }
+      function badge(tag, cx, cy) {
+        g.font = "900 34px " + FONT; g.textAlign = "center"; g.textBaseline = "middle";
+        var w = g.measureText(tag).width + 64, h = 64, x = cx - w / 2, y = cy - h / 2, r = 32;
+        function pill(ox, oy, fill) {
+          g.fillStyle = fill; g.beginPath(); g.moveTo(x + r + ox, y + oy);
+          g.arcTo(x + w + ox, y + oy, x + w + ox, y + h + oy, r); g.arcTo(x + w + ox, y + h + oy, x + ox, y + h + oy, r);
+          g.arcTo(x + ox, y + h + oy, x + ox, y + oy, r); g.arcTo(x + ox, y + oy, x + w + ox, y + oy, r); g.fill();
+        }
+        pill(5, 5, "#111"); pill(0, 0, "#ffe56a");
+        g.lineWidth = 5; g.strokeStyle = "#111"; g.stroke();
+        g.fillStyle = "#111"; g.fillText(tag, cx, cy + 2);
+      }
       function lines(v, size, max) {
         g.font = "900 " + size + "px " + FONT;
         var out = [], cur = "";
@@ -423,8 +435,9 @@ function makeShot(verdict, end) {
       box(70, 170, 940, 1590, "#fff");
       g.fillStyle = "#8CE000"; g.fillRect(73, 173, 934, 70); g.fillStyle = "#111"; g.fillRect(73, 243, 934, 6);
       text("\u2605 KERON_OS 침략 작전 결과 \u2605", 210, 34);
-      text("침략 성공률", 305, 46);
-      text(verdict.label, 420, 150);
+      badge("@463simroro 침략 성공률 테스트", 540, 288);
+      text("침략 성공률", 368, 46);
+      text(verdict.label, 455, 150);
       box(150, 525, 780, 540, end.color);
       g.fillStyle = "rgba(255,255,255,.7)";
       for (var dx = 175; dx < 915; dx += 38) for (var dy = 550; dy < 1050; dy += 38) { g.beginPath(); g.arc(dx, dy, 5, 0, 7); g.fill(); }
@@ -452,24 +465,38 @@ function makeShot(verdict, end) {
   });
   return entry;
 }
-function showShot(url) {
+function showShot(url, copied) {
   var view = el("div", { id: "shot-view", role: "dialog", "aria-label": "결과 이미지" });
-  view.appendChild(el("p", {}, "이미지를 길게 눌러서 저장해"));
+  view.appendChild(el("p", {}, (copied ? "공유 문구를 복사했어요. " : "") + "이미지를 길게 눌러서 저장해"));
   view.appendChild(el("img", { src: url, alt: "결과 이미지" }));
   view.appendChild(button("btn btn-sun", "닫기", function () { view.remove(); }));
   document.body.appendChild(view);
 }
-function share() {
+var SHARE_URL = "https://simroro.github.io/keroro_rancha/invasion/";
+function shareText(verdict, end) {
+  var head = /%$/.test(verdict.label) ? "퍼렁별 침략 성공률 " + verdict.label + " 나왔어요" : "퍼렁별 침략 작전, " + end.title + " 나왔어요";
+  return head + " 🐸 친구 성공률이랑 비교해보세요! " + SHARE_URL + " (인스타 @463simroro)";
+}
+function copyText(t) {
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).then(function () { return true; }, function () { return false; });
+  try {
+    var a = document.createElement("textarea"); a.value = t; a.style.position = "fixed"; a.style.opacity = "0";
+    document.body.appendChild(a); a.select(); var ok = document.execCommand("copy"); document.body.removeChild(a);
+    return Promise.resolve(ok);
+  } catch (e) { return Promise.resolve(false); }
+}
+function share(verdict, end) {
+  var text = shareText(verdict, end);
   function open(entry) {
-    var data = entry.file ? { files: [entry.file] } : null;
+    var data = entry.file ? { files: [entry.file], text: text, title: "퍼렁별 침략 작전 성공률 테스트" } : null;
     if (data && navigator.share && navigator.canShare && navigator.canShare(data)) {
       navigator.share(data).catch(function (err) {
         if (err && err.name === "AbortError") return;
-        showShot(entry.url);
+        copyText(text).then(function (ok) { showShot(entry.url, ok); });
       });
       return;
     }
-    showShot(entry.url);
+    copyText(text).then(function (ok) { showShot(entry.url, ok); });
   }
   if (shot.url) open(shot); else shot.promise.then(open);
 }

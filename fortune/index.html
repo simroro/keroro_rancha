@@ -33,6 +33,7 @@ canvas,#result img{display:block;width:100%;height:auto}
 .red{background:#E8412C;color:#fff}.ghost{background:#FFFDF7}.navy{background:#233A8B;color:#fff}
 #result{display:flex;flex-direction:column;gap:12px}
 #result img{border:2.5px solid #111;box-shadow:4px 4px 0 #111}
+.ig-follow.big{margin:10px 0 2px}.ig-follow.big .again{font-size:1.25rem;font-weight:900;margin:0 0 10px}.ig-follow.big p{font-size:1.05rem}.ig-follow.big .btn-ig{min-height:72px;font-size:1.3rem;border-width:3px;box-shadow:5px 5px 0 #111}
 [hidden]{display:none!important}
 </style>
 <script type="text/javascript">
@@ -58,9 +59,8 @@ canvas,#result img{display:block;width:100%;height:auto}
  </section>
  <section id="result" hidden>
   <img id="card" alt="오늘의 운세 결과">
-  <p style="margin:0;font-weight:800">내일 오면 새 운세가 나와요</p>
   <button class="btn red" id="share">★ 운세 공유하기</button>
-  <div class="ig-follow"><p>케로로 신상·테스트 소식은</p><a class="btn btn-ig" href="https://www.instagram.com/463simroro/" target="_blank" rel="noopener noreferrer">인스타 @463simroro 팔로우 ↗</a></div>
+  <div class="ig-follow big"><p class="again">내일 또 뽑으러 오세요 🐸</p><p>케로로 신상·테스트 소식은</p><a class="btn btn-ig" href="https://www.instagram.com/463simroro/" target="_blank" rel="noopener noreferrer">인스타 @463simroro 팔로우 ↗</a></div>
   <a class="btn navy" href="https://simroro.github.io/simroro/">더 많은 정보 보러가기 ↓</a>
  </section>
  <p class="ig-mini"><a href="https://www.instagram.com/463simroro/" target="_blank" rel="noopener noreferrer">케로로 소식 · 인스타 @463simroro</a></p>
@@ -105,6 +105,14 @@ function place(g,art,key){
   var top=tall?945-cut*k:615-cut*k/2;
   g.drawImage(art,0,all.t,w,cut,540-cx*k,top,w*k,cut*k);
 }
+function badge(g,tag,cx,cy){
+  g.font="900 34px "+FONT;g.textAlign="center";g.textBaseline="middle";
+  var w=g.measureText(tag).width+64,h=64,x=cx-w/2,y=cy-h/2,r=32;
+  g.fillStyle="#111";g.beginPath();g.moveTo(x+r+5,y+5);g.arcTo(x+w+5,y+5,x+w+5,y+h+5,r);g.arcTo(x+w+5,y+h+5,x+5,y+h+5,r);g.arcTo(x+5,y+h+5,x+5,y+5,r);g.arcTo(x+5,y+5,x+w+5,y+5,r);g.fill();
+  g.fillStyle="#ffe56a";g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.fill();
+  g.lineWidth=5;g.strokeStyle="#111";g.stroke();
+  g.fillStyle="#111";g.fillText(tag,cx,cy+2);
+}
 function card(f,art){
   var c=document.createElement("canvas");c.width=1080;c.height=1920;
   var g=c.getContext("2d");
@@ -131,6 +139,7 @@ function card(f,art){
   box(130,1560,390,110,"#FFD400");text("행운 아이템",325,1590,26,"#555");text(f.item,325,1636,38,"#111","center",360);
   box(560,1560,390,110,"#FFE3DE");text("오늘 조심",755,1590,26,"#555");text(f.care,755,1636,38,"#111","center",360);
   box(220,1705,640,66,"#8CE000");text("내 운세 보기  @463simroro",540,1739,32);
+  badge(g,"@463simroro 케로로 운세",540,285);
   return c;
 }
 var $=function(id){return document.getElementById(id)},file=null;
@@ -145,10 +154,19 @@ function show(){
 }
 $("draw").addEventListener("click",show);
 try{if(localStorage.getItem("fortune-seen")===today())show()}catch(e){}
+var URL_="https://simroro.github.io/keroro_rancha/fortune/";
+function shareText(){var f=fortune(today(),visitor());return "오늘의 케로로 운세, 저는 "+f.name+" 나왔어요 🐸 친구 운세랑 비교해보세요! "+URL_+" (인스타 @463simroro)"}
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(function(){return true},function(){return false});
+  try{var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();var ok=document.execCommand("copy");document.body.removeChild(a);return Promise.resolve(ok)}catch(e){return Promise.resolve(false)}
+}
 $("share").addEventListener("click",function(){
-  var data=file&&{files:[file]};
-  if(data&&navigator.share&&navigator.canShare&&navigator.canShare(data)){navigator.share(data).catch(function(){});return}
-  alert("이미지를 길게 눌러서 저장해주세요");
+  var text=shareText(),data=file&&{files:[file],text:text,title:"오늘의 케로로 운세"};
+  if(data&&navigator.share&&navigator.canShare&&navigator.canShare(data)){navigator.share(data).catch(function(e){if(e&&e.name==="AbortError")return;copyText(text)});return}
+  copyText(text).then(function(ok){
+    if(navigator.share){navigator.share({text:text}).catch(function(){})}
+    else alert((ok?"공유 문구를 복사했어요. ":"")+"이미지를 길게 눌러서 저장해주세요");
+  });
 });
 </script>
 <!--tr-widget-->
