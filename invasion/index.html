@@ -123,6 +123,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offse
             if (a && window.clarity) clarity("event", "ig_click");
         }, true);
     </script>
+<script>
+/* 이탈 분석: Clarity 사용자 지정 이벤트 (질문별 도달, 완료). 한 번 로드에 같은 이벤트는 한 번만 */
+(function(){var seen={};window.track=function(n){if(seen[n])return;seen[n]=1;try{if(window.clarity){clarity("event","inv_"+n);clarity("set","test","inv")}}catch(e){}}})();
+</script>
+
 </head>
 <body>
 <main class="shell"><div id="screen"></div><p class="ig-mini"><a href="https://www.instagram.com/463simroro/" target="_blank" rel="noopener noreferrer">케로로 소식 · 인스타 @463simroro</a></p></main>
@@ -284,6 +289,7 @@ function igBox() {
 function show(node) { screenEl.textContent = ""; screenEl.appendChild(node); window.scrollTo(0, 0); }
 
 function intro() {
+  track("intro");
   var box = el("section", { class: "intro" });
   var card = el("div", { class: "card" });
   card.appendChild(windowBar("KERON_OS :: 침략작전.exe"));
@@ -296,10 +302,11 @@ function intro() {
   box.appendChild(card);
   show(box);
 }
-function start() { state = { i: 0, rate: DATA.start, earth: 0, boom: 0 }; shot = null; builtUpTo = 0; question(); }
+function start() { track("start"); state = { i: 0, rate: DATA.start, earth: 0, boom: 0 }; shot = null; builtUpTo = 0; question(); }
 
 function question() {
   var item = DATA.questions[state.i];
+  track("q" + (state.i + 1));
   var card = el("div", { class: "card" });
   card.appendChild(windowBar("작전상황_" + String(state.i + 1).padStart(2, "0") + ".log", ["", "navy", "red"][state.i % 3]));
   var panel = buildPanel(state.i);
@@ -359,6 +366,7 @@ function remember(key) {
 }
 
 function result() {
+  track("done");
   var verdict = judge(state.rate, state.earth, state.boom, TOTAL);
   var end = DATA.endings[verdict.key];
   var count = remember(verdict.key);

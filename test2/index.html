@@ -116,6 +116,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offse
             if (a && window.clarity) clarity("event", "ig_click");
         }, true);
     </script>
+<script>
+/* 이탈 분석: Clarity 사용자 지정 이벤트 (질문별 도달, 완료). 한 번 로드에 같은 이벤트는 한 번만 */
+(function(){var seen={};window.track=function(n){if(seen[n])return;seen[n]=1;try{if(window.clarity){clarity("event","rmk_"+n);clarity("set","test","rmk")}}catch(e){}}})();
+</script>
+
 </head>
 <body>
 <main class="shell"><div id="screen"></div>
@@ -2075,6 +2080,7 @@ function mech(count, fresh) {
 }
 
 function renderIntro() {
+  track("intro");
   document.title = PAGE_TITLE;
   var wrap = el("div", { class: "intro" });
   var card = el("section", { class: "card" });
@@ -2129,6 +2135,7 @@ function buildPanel() {
 
 function renderQuestion() {
   var question = quiz.questions[state.index];
+  track("q" + (state.index + 1));
   var selected = state.answers[state.index];
   var last = state.index === quiz.questions.length - 1;
   var card = el("section", { class: "card" });
@@ -2475,6 +2482,7 @@ function igBox() {
 }
 
 function finish() {
+  track("done");
   var index = pickWinner(quiz, state.answers);
   var character = quiz.characters[index];
   try { localStorage.setItem(STORAGE_KEY, character.doc); localStorage.removeItem(FIT_KEY); } catch (e) {}
