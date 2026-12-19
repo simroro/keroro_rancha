@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>오늘의 케로로 운세 | 인스타 심로로</title>
-<meta name="description" content="하루에 한 번, 케로로 친구들이 알려드리는 오늘의 운세예요.">
+<title>오늘의 케로로 오미쿠지 | 인스타 심로로</title>
+<meta name="description" content="하루에 한 번, 케로로 친구들이 뽑아 주는 오늘의 오미쿠지 운세예요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://simroro.github.io/keroro_rancha/fortune/">
-<meta property="og:title" content="오늘의 케로로 운세 | 인스타 심로로">
-<meta name="twitter:title" content="오늘의 케로로 운세 | 인스타 심로로">
-<meta property="og:description" content="하루에 한 번, 케로로 친구들이 알려드리는 오늘의 운세예요.">
+<meta property="og:title" content="오늘의 케로로 오미쿠지 | 인스타 심로로">
+<meta name="twitter:title" content="오늘의 케로로 오미쿠지 | 인스타 심로로">
+<meta property="og:description" content="하루에 한 번, 케로로 친구들이 뽑아 주는 오늘의 오미쿠지 운세예요.">
 <meta property="og:image" content="https://simroro.github.io/keroro_rancha/fortune/og.jpg">
 <meta property="og:image:width" content="840">
 <meta property="og:image:height" content="1188">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://simroro.github.io/keroro_rancha/fortune/og.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100dvh;background:#FFFDF7 linear-gradient(rgba(35,58,139,.09) 1px,transparent 1px);background-image:linear-gradient(rgba(35,58,139,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(35,58,139,.09) 1px,transparent 1px);background-size:22px 22px;color:#111;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.5;word-break:keep-all}
@@ -35,6 +36,34 @@ canvas,#result img{display:block;width:100%;height:auto}
 #result img{border:2.5px solid #111;box-shadow:4px 4px 0 #111}
 .ig-follow.big{margin:10px 0 2px}.ig-follow.big .again{font-size:1.25rem;font-weight:900;margin:0 0 10px}.ig-follow.big p{font-size:1.05rem}.ig-follow.big .btn-ig{min-height:72px;font-size:1.3rem;border-width:3px;box-shadow:5px 5px 0 #111}
 [hidden]{display:none!important}
+
+/* 오미쿠지 테마 */
+body{background:#1c110a!important;color:#FFF6E3;font-family:"Noto Serif KR",serif}
+body::before{content:'';position:fixed;inset:-20px;z-index:-1;background:linear-gradient(rgba(20,11,6,.55),rgba(20,11,6,.82)),url(img/shrine.jpg) center/cover;filter:blur(10px)}
+main{justify-content:flex-start;padding-top:calc(12px + env(safe-area-inset-top))}
+#intro{position:relative;text-align:center}
+.hero{position:relative;border-radius:18px;overflow:hidden;border:2px solid #E7C98A;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#intro #preview{border:0;background:none;width:100%;height:auto}.hero img{display:block;width:100%;aspect-ratio:9/10;object-fit:cover;object-position:center top}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(20,11,6,.35),rgba(20,11,6,0) 28%,rgba(20,11,6,0) 52%,rgba(20,11,6,.9))}
+.hero .tt{position:absolute;left:0;right:0;bottom:16px;z-index:2;padding:0 14px}
+.kick{display:inline-block;background:#B8321F;color:#FFF6E3;font:700 .8rem "Noto Serif KR",serif;letter-spacing:.2em;padding:5px 14px;border-radius:3px;margin-bottom:8px}
+h1{font:900 2.1rem/1.15 "Noto Serif KR",serif;color:#FFF6E3;margin:0 0 6px;text-shadow:0 2px 12px rgba(0,0,0,.7);letter-spacing:-.02em}
+#intro p{color:#F1DFB8;font-size:.92rem;margin:14px 0 10px}
+#draw{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 auto;background:none;border:0;cursor:pointer;color:#FFF6E3;font:900 1.05rem "Noto Serif KR",serif;-webkit-tap-highlight-color:transparent}
+#draw svg{width:132px;height:auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+#draw .lab{background:#B8321F;border:2px solid #E7C98A;border-radius:999px;padding:11px 30px;box-shadow:0 4px 0 #5e1a10}
+#draw:active .lab{transform:translateY(3px);box-shadow:0 1px 0 #5e1a10}
+#draw.go svg{animation:shake .9s ease-in-out}
+#draw.go #stick{transform:translateY(-34px);transition:transform .35s .75s}
+#stick{transition:transform .35s}
+@keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-14deg) translateY(-6px)}30%{transform:rotate(12deg)}45%{transform:rotate(-10deg) translateY(-4px)}60%{transform:rotate(9deg)}75%{transform:rotate(-5deg)}}
+.btn{border:2px solid #E7C98A;border-radius:10px;background:#F2B632;color:#2a1a10;box-shadow:0 4px 0 #8a6414;font-family:"Noto Serif KR",serif}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #8a6414}
+.red{background:#B8321F;color:#FFF6E3;box-shadow:0 4px 0 #5e1a10}.navy{background:#FFF6E3;color:#2a1a10;box-shadow:0 4px 0 #a99b78}
+.btn-ig{box-shadow:0 4px 0 #4b1a46!important}
+#result img{border:0;box-shadow:0 12px 34px rgba(0,0,0,.6);border-radius:6px}
+.ig-mini,.ig-mini a{color:#F1DFB8}
+.ig-follow.big .again,.ig-follow.big p{color:#FFF6E3}
 </style>
 <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
@@ -50,12 +79,10 @@ canvas,#result img{display:block;width:100%;height:auto}
 </head>
 <body>
 <main>
- <section id="intro" class="card">
-  <div class="bar"><span>KERON_OS :: 오늘의운세.exe</span><span>_ □ ×</span></div>
-  <img id="preview" src="img/keroro.webp" alt="케로로">
-  <h1>오늘의 케로로 운세</h1>
-  <p>오늘은 누가 여러분의 운세를 봐줄까요?<br>하루에 한 번만 뽑을 수 있어요.</p>
-  <button class="btn" id="draw">오늘의 운세 뽑기</button>
+ <section id="intro">
+  <div class="hero"><img id="preview" src="img/shrine.jpg" alt="신사에서 운세를 보는 케로로"><div class="tt"><span class="kick">おみくじ</span><h1 id="ttl">케로로 오미쿠지</h1></div></div>
+  <p>상자를 흔들어 오늘의 운세를 뽑아 보세요.<br>하루에 한 번만 뽑을 수 있어요.</p>
+  <button id="draw" type="button"><svg viewBox="0 0 120 160" aria-hidden="true"><g id="stick"><rect x="50" y="4" width="14" height="70" rx="2" fill="#EBD7A6" stroke="#4a2c14" stroke-width="2"/><rect x="50" y="10" width="14" height="16" fill="#B8321F"/></g><path d="M22 66v76c0 8 76 8 76 0V66z" fill="#7a4524" stroke="#3a2010" stroke-width="3"/><path d="M22 66v76c0 8 18 9 26 9V66z" fill="#63381b"/><ellipse cx="60" cy="66" rx="38" ry="11" fill="#2f1a0c" stroke="#3a2010" stroke-width="3"/><rect x="22" y="84" width="76" height="6" fill="#D9B24A"/><rect x="22" y="132" width="76" height="6" fill="#D9B24A"/><rect x="44" y="94" width="32" height="36" fill="#FFF6E3" stroke="#3a2010" stroke-width="2"/><g font-family="Noto Serif KR,serif" font-weight="900" font-size="10" fill="#B8321F" text-anchor="middle"><text x="60" y="105">御</text><text x="60" y="116">神</text><text x="60" y="127">籤</text></g></svg><span class="lab">오미쿠지 뽑기</span></button>
  </section>
  <section id="result" hidden>
   <img id="card" alt="오늘의 운세 결과">
@@ -88,9 +115,10 @@ function today(){var d=new Date();return d.getFullYear()+"."+(d.getMonth()+1)+".
 function visitor(){try{var v=localStorage.getItem("fortune-id");if(!v){v=String(Math.random()).slice(2);localStorage.setItem("fortune-id",v)}return v}catch(e){return "guest"}}
 function fortune(date,id){
   function n(key,len){return hash(key+"|"+date+"|"+id)%len}
+  var r=n("rank",100),rk=r<10?0:r<35?1:r<60?2:r<85?3:4,ST=[[5],[4,5],[4,3],[3],[2,3]];
   var who=WHO[n("who",WHO.length)];
   return {date:date,key:who[0],name:who[1],color:who[2],line:who[3][n("line",who[3].length)],
-    star:3+n("star",3),love:2+n("love",4),money:2+n("money",4),item:ITEM[n("item",ITEM.length)],care:CARE[n("care",CARE.length)]};
+    rank:rk,star:ST[rk][n("star",ST[rk].length)],num:1+n("num",99),love:2+n("love",4),money:2+n("money",4),item:ITEM[n("item",ITEM.length)],care:CARE[n("care",CARE.length)]};
 }
 function load(src){return new Promise(function(ok){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ok(null)};i.src=src})}
 // 그림 파일의 투명 여백을 빼고, 몸 중심(발·아래쪽)을 상자 가운데에 맞춘다
@@ -113,46 +141,70 @@ function badge(g,tag,cx,cy){
   g.lineWidth=5;g.strokeStyle="#111";g.stroke();
   g.fillStyle="#111";g.fillText(tag,cx,cy+2);
 }
-function card(f,art){
-  var c=document.createElement("canvas");c.width=1080;c.height=1920;
-  var g=c.getContext("2d");
-  function box(x,y,w,h,fill){g.fillStyle="#111";g.fillRect(x+12,y+12,w,h);g.fillStyle=fill;g.fillRect(x,y,w,h);g.lineWidth=6;g.strokeStyle="#111";g.strokeRect(x,y,w,h)}
-  function text(v,x,y,size,color,align,max){g.textAlign=align||"center";var s=size;do{g.font="900 "+s+"px "+FONT;s-=2}while(g.measureText(v).width>(max||840)&&s>20);g.fillStyle=color||"#111";g.fillText(v,x,y)}
-  function wrap(v,size,max){g.font="900 "+size+"px "+FONT;var out=[],cur="";v.split(" ").forEach(function(w){var n=cur?cur+" "+w:w;if(g.measureText(n).width<=max){cur=n;return}if(cur)out.push(cur);cur=w});out.push(cur);return out}
+function card(f,art,bg){
+  var W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;
+  var g=c.getContext("2d"),SERIF='"Noto Serif KR","Noto Serif CJK KR",serif',RED="#B8321F",INK="#2a1a10";
   g.textBaseline="middle";
-  g.fillStyle="#FFFDF7";g.fillRect(0,0,1080,1920);
-  g.fillStyle="rgba(35,58,139,.10)";for(var x=0;x<1080;x+=54)g.fillRect(x,0,3,1920);for(var y=0;y<1920;y+=54)g.fillRect(0,y,1080,3);
-  box(70,130,940,1670,"#fff");
-  g.fillStyle="#8CE000";g.fillRect(73,133,934,100);g.fillStyle="#111";g.fillRect(73,233,934,6);
-  text("★ "+f.date+" 오늘의 운세 ★",540,185,48);
-  box(150,285,780,660,f.color);
-  g.fillStyle="rgba(255,255,255,.65)";for(var dx=178;dx<910;dx+=42)for(var dy=312;dy<930;dy+=42){g.beginPath();g.arc(dx,dy,6,0,7);g.fill()}
-  if(art)place(g,art,f.key);
-  text(f.name+"의 한마디",540,1008,40,"#233A8B");
-  var v0="“"+f.line+"”",q=wrap(v0,48,760);for(var m=740;m>300&&wrap(v0,48,m).length===q.length;m-=20)q=wrap(v0,48,m);
-  box(130,1050,820,200,"#233A8B");
-  q.forEach(function(v,i){text(v,540,1150+(i-(q.length-1)/2)*68,48,"#fff","center",780)});
-  [["총운",f.star],["애정",f.love],["금전",f.money]].forEach(function(r,i){
-    var y=1325+i*74;text(r[0],250,y,40,"#111","left");
-    for(var s=0;s<5;s++)text("★",470+s*80,y,58,s<r[1]?"#FFB800":"#DCDCD5");
-  });
-  box(130,1560,390,110,"#FFD400");text("행운 아이템",325,1590,26,"#555");text(f.item,325,1636,38,"#111","center",360);
-  box(560,1560,390,110,"#FFE3DE");text("오늘 조심",755,1590,26,"#555");text(f.care,755,1636,38,"#111","center",360);
-  box(220,1705,640,66,"#8CE000");text("내 운세 보기  @463simroro",540,1739,32);
-  badge(g,"@463simroro 케로로 운세",540,285);
+  function text(v,x,y,size,color,align,max,wt){g.textAlign=align||"center";var z=size;do{g.font=(wt||900)+" "+z+"px "+SERIF;z-=2}while(g.measureText(v).width>(max||760)&&z>18);g.fillStyle=color||INK;g.fillText(v,x,y)}
+  function wrap(v,size,max){g.font="900 "+size+"px "+SERIF;var out=[],cur="";v.split(" ").forEach(function(w){var n=cur?cur+" "+w:w;if(g.measureText(n).width<=max){cur=n;return}if(cur)out.push(cur);cur=w});out.push(cur);return out}
+  g.fillStyle="#1c110a";g.fillRect(0,0,W,H);
+  if(bg){var k=H/bg.naturalHeight;g.drawImage(bg,(W-bg.naturalWidth*k)/2,0,bg.naturalWidth*k,H)}
+  g.fillStyle="rgba(20,11,6,.66)";g.fillRect(0,0,W,H);
+  // 금줄과 종이술
+  g.strokeStyle="#D9C79A";g.lineWidth=10;g.beginPath();g.moveTo(0,70);g.quadraticCurveTo(540,120,1080,70);g.stroke();
+  [150,330,540,750,930].forEach(function(x){var y=96+Math.round(Math.sin(x/1080*Math.PI)*24);
+    g.strokeStyle="rgba(0,0,0,.3)";g.lineWidth=2;g.fillStyle="#FFF9EA";
+    [[0,0],[14,38],[-6,76]].forEach(function(o){g.beginPath();g.rect(x-24+o[0],y+o[1],48,42);g.fill();g.stroke()})});
+  // 종이
+  var px=110,py=250,pw=860,ph=1560;
+  g.save();g.shadowColor="rgba(0,0,0,.6)";g.shadowBlur=40;g.shadowOffsetY=16;g.fillStyle="#F6E9C8";g.fillRect(px,py,pw,ph);g.restore();
+  var sd=7;function rnd(){sd=(sd*16807)%2147483647;return sd/2147483647}
+  for(var i=0;i<2600;i++){g.fillStyle="rgba(120,80,30,"+(.03+rnd()*.06)+")";g.fillRect(px+rnd()*pw,py+rnd()*ph,1+rnd()*2.5,1+rnd()*2.5)}
+  g.lineWidth=7;g.strokeStyle=RED;g.strokeRect(px+26,py+26,pw-52,ph-52);g.lineWidth=2;g.strokeStyle=RED;g.strokeRect(px+40,py+40,pw-80,ph-80);
+  // 머리글
+  text(f.date+"  오늘의 운세",540,py+95,34,"#7a3a22",null,700,700);
+  text("第 "+f.num+" 番",540,py+160,56,RED);
+  var rk=[["大吉","대길"],["中吉","중길"],["小吉","소길"],["吉","길"],["末吉","말길"]][f.rank];
+  text(rk[0],540,py+330,250,RED);
+  text(rk[1],540,py+492,60,INK);
+  // 인장
+  g.fillStyle=RED;g.fillRect(790,py+70,104,104);g.fillStyle="#F6E9C8";text("운",842,py+105,44);text("세",842,py+148,44);
+  // 캐릭터 도장 원
+  g.save();g.beginPath();g.arc(540,py+752,190,0,7);g.closePath();g.fillStyle=f.color;g.fill();g.clip();
+  g.fillStyle="rgba(255,255,255,.5)";for(var dx=360;dx<730;dx+=36)for(var dy=560;dy<960;dy+=36){g.beginPath();g.arc(dx,dy+0,4,0,7);g.fill()}
+  if(art){g.save();g.translate(540,py+752);g.scale(.56,.56);g.translate(-540,-615);place(g,art,f.key);g.restore()}
+  g.restore();
+  g.beginPath();g.arc(540,py+752,190,0,7);g.lineWidth=9;g.strokeStyle=RED;g.stroke();
+  g.beginPath();g.arc(540,py+752,204,0,7);g.lineWidth=3;g.strokeStyle=RED;g.stroke();
+  // 한마디
+  text("◇  "+f.name+"의 한마디  ◇",540,py+1005,34,"#7a3a22",null,700,700);
+  var v0="“"+f.line+"”",q=wrap(v0,46,660);for(var m=640;m>300&&wrap(v0,46,m).length===q.length;m-=20)q=wrap(v0,46,m);
+  g.fillStyle=RED;g.fillRect(px+110,py+1050,pw-220,3);g.fillRect(px+110,py+1195,pw-220,3);
+  q.forEach(function(v,i){text(v,540,py+1123+(i-(q.length-1)/2)*62,46,INK,"center",660)});
+  // 별점
+  [["총운",f.star],["애정",f.love],["금전",f.money]].forEach(function(r,i){var y=py+1262+i*58;
+    text(r[0],px+170,y,38,INK,"left",120);
+    for(var t=0;t<5;t++)text("★",px+360+t*76,y,52,t<r[1]?RED:"#DCCBA4")});
+  // 행운 / 조심
+  function mini(x,lab,val){g.strokeStyle=RED;g.lineWidth=3;g.strokeRect(x,py+1418,300,92);text(lab,x+150,py+1446,24,"#7a3a22",null,260,700);text(val,x+150,py+1484,36,INK,"center",270)}
+  mini(px+110,"행운 아이템",f.item);mini(px+pw-410,"오늘 조심",f.care);
+  text("@463simroro 케로로 운세",540,H-62,34,"#F1DFB8",null,800,700);
   return c;
 }
 var $=function(id){return document.getElementById(id)},file=null;
+(function(){var d=new Date();if(d.getMonth()===0&&d.getDate()===1)$("ttl").textContent="새해 첫 오미쿠지"})();
 function show(){
   var f=fortune(today(),visitor());
-  return load("img/"+f.key+".webp").then(function(art){
-    var c=card(f,art);$("card").src=c.toDataURL("image/png");
+  var tx=f.date+f.name+f.line+f.item+f.care+"大吉中小末第番運勢오늘의운세한마디총애정금전행아이템조심◇“”★@463simroro케로로 0123456789",
+      fl=document.fonts&&document.fonts.load?Promise.all(["700","900"].map(function(w){return document.fonts.load(w+" 40px \"Noto Serif KR\"",tx)})).catch(function(){}):Promise.resolve();
+  return fl.then(function(){return Promise.all([load("img/"+f.key+".webp"),load("img/shrine.jpg")])}).then(function(a){
+    var art=a[0],c=card(f,art,a[1]);$("card").src=c.toDataURL("image/png");
     c.toBlob(function(b){if(b&&typeof File==="function")file=new File([b],"keroro-fortune.png",{type:"image/png"})},"image/png");
     $("intro").hidden=true;$("result").hidden=false;var igm=document.querySelector(".ig-mini");if(igm)igm.hidden=true;window.scrollTo(0,0);
     try{localStorage.setItem("fortune-seen",today())}catch(e){}
   });
 }
-$("draw").addEventListener("click",show);
+$("draw").addEventListener("click",function(){var d=$("draw");if(d.classList.contains("go"))return;d.classList.add("go");setTimeout(show,1250)});
 try{if(localStorage.getItem("fortune-seen")===today())show()}catch(e){}
 var URL_="https://simroro.github.io/keroro_rancha/fortune/";
 function shareText(){var f=fortune(today(),visitor());return "오늘의 케로로 운세, 저는 "+f.name+" 나왔어요 🐸 친구 운세랑 비교해보세요! "+URL_+" (인스타 @463simroro)"}
